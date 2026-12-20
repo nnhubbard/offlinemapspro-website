@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleven map styles and a style editor | Offline Mapper Pro</title>
+<meta name="description" content="Eleven built-in map styles from Topo to Blueprint, a map legend, 3D buildings, and an editor for making your own style and sharing it by link, QR code or file.">
+<link rel="canonical" href="https://www.offlinemapspro.com/styles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Offline Mapper Pro">
+<meta property="og:title" content="Eleven map styles and a style editor | Offline Mapper Pro">
+<meta property="og:description" content="Eleven built-in map styles from Topo to Blueprint, a map legend, 3D buildings, and an editor for making your own style and sharing it by link, QR code or file.">
+<meta property="og:url" content="https://www.offlinemapspro.com/styles/">
+<meta property="og:image" content="https://www.offlinemapspro.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/overpass-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="band">
+  <div class="wrap band__in">
+    <a class="brand" href="/">
+      <img src="/img/icon.webp" width="34" height="34" alt="">
+      <span>Offline Mapper <b>Pro</b></span>
+    </a>
+    <nav aria-label="Site">
+      <a href="/maps/" data-nav="maps">Maps</a>
+      <a href="/styles/" data-nav="styles" aria-current="page">Map styles</a>
+      <a href="/tracks/" data-nav="tracks">Tracks &amp; places</a>
+      <a href="/pricing/" data-nav="pricing">Pricing</a>
+      <a href="/support/" data-nav="support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="pagehead">
+  <img class="pagehead__contours" src="/img/contours-foot.svg" alt="" width="1800" height="420">
+  <div class="wrap">
+    <p class="label">Map styles</p>
+    <h1>The same ground, drawn eleven ways</h1>
+    <p class="lede">A map for driving across a country and a map for finding a path in fog want different things. So there are eleven built-in styles, all free, and an editor for the people who still aren't satisfied.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap picker" data-picker>
+    <figure class="picker__shot">
+      <span class="phone"><img data-picker-shot src="/img/styles/topo-phone.webp" width="480" height="1044" alt="Soldeu, Andorra, in the Topo map style"></span>
+      <figcaption class="water">Soldeu, Andorra: <span data-picker-caption>Topo</span></figcaption>
+    </figure>
+    <div>
+      <h2>Try them on</h2>
+      <p class="measure">One place, one zoom. Pick a style.</p>
+      <ul class="picker__list">
+        <li><button type="button" data-style="standard" aria-pressed="false"><b>Standard</b> <span>The everyday map. Soft greens, warm roads. Follows light and dark mode.</span></button></li>
+        <li><button type="button" data-style="bold" aria-pressed="false"><b>Bold Colors</b> <span>Roads colored by class, as on British road maps. Also follows dark mode.</span></button></li>
+        <li><button type="button" data-style="dark" aria-pressed="false"><b>Dark</b> <span>Charcoal all the time, for night driving and reading in the tent.</span></button></li>
+        <li><button type="button" data-style="outdoors" aria-pressed="false"><b>Outdoors</b> <span>Roads step back, relief steps forward. Farm and forest tracks in yellow.</span></button></li>
+        <li><button type="button" data-style="hiking" aria-pressed="false"><b>Hiking</b> <span>Pale land, clear dashed paths, contours in orange.</span></button></li>
+        <li><button type="button" data-style="atlas" aria-pressed="false"><b>Atlas</b> <span>Thick red main roads, like the road atlas in the door pocket.</span></button></li>
+        <li><button type="button" data-style="topo" aria-pressed="true"><b>Topo</b> <span>Green woodland and brown contours, after the classic survey sheets.</span></button></li>
+        <li><button type="button" data-style="muted" aria-pressed="false"><b>Muted</b> <span>Almost grey. A quiet background for tracks and saved places.</span></button></li>
+        <li><button type="button" data-style="contrast" aria-pressed="false"><b>High Contrast</b> <span>Heavy outlines and bold names. Readable in full sun.</span></button></li>
+        <li><button type="button" data-style="vintage" aria-pressed="false"><b>Vintage</b> <span>Sepia, paper grain and serif lettering.</span></button></li>
+        <li><button type="button" data-style="blueprint" aria-pressed="false"><b>Blueprint</b> <span>White linework on blue. For fun, mostly.</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sheet" id="editor">
+  <div class="wrap pair">
+    <div>
+      <p class="label">The style editor</p>
+      <h2>Then change whatever still bothers you</h2>
+      <p class="measure">Start from any built-in style and adjust it layer by layer while the map updates behind the list. Tap something on the map, a stream or a footpath, and the editor jumps to the row that controls it.</p>
+      <ul class="facts measure">
+        <li><b>Lines</b> <span>Color, width, and solid, dashed or dotted, for every class of road, for trails, railways, rivers, borders and contour lines.</span></li>
+        <li><b>Areas</b> <span>Color and strength of forests, water, parks, farmland, glaciers, sand, built-up areas and the rest.</span></li>
+        <li><b>Lettering</b> <span>Eight typefaces, bold or italic, size and outline, set separately for places, roads, water, peaks and points of interest.</span></li>
+        <li><b>Whole map</b> <span>Saturation, brightness, road width, label size and density, icon size.</span></li>
+        <li><b>Hide</b> <span>Switch off any layer you never look at. Power lines, say.</span></li>
+      </ul>
+      <p class="measure">There is undo and redo, and a button to hold that shows the map without your changes, so you can tell whether you are improving it. Custom styles are part of Pro.</p>
+    </div>
+    <div class="pair__shots">
+      <span class="phone phone--small"><img src="/img/screens/editor-420.webp" srcset="/img/screens/editor-420.webp 420w, /img/screens/editor-720.webp 720w" sizes="(min-width: 56em) 300px, 64vw" width="420" height="913" loading="lazy" alt="The style editor: a list of layers such as Trails and Paths and Contour Lines, each with a width slider, a hide button and a color well"></span>
+      <span class="phone phone--small"><img src="/img/styles/custom-phone.webp" width="480" height="1044" loading="lazy" alt="The map in a custom style with red dashed trails and italic serif place names"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="share">
+  <div class="wrap pair pair--flip">
+    <div>
+      <p class="label">Sharing</p>
+      <h2>Hand a style to somebody</h2>
+      <p class="measure">A finished style can leave the app three ways. Whoever receives it is asked before anything is added.</p>
+      <ul class="facts measure">
+        <li><b>A link</b> <span>The whole style is packed into the link itself. Nothing is uploaded, and the link never expires.</span></li>
+        <li><b>A QR code</b> <span>Show it on your screen and a friend points their camera at it.</span></li>
+        <li><b>A file</b> <span>A small <code>.mapspro</code> file for AirDrop, Messages, email or the Files app.</span></li>
+      </ul>
+      <p class="measure">Your styles also follow you between your own iPhone and iPad through iCloud, without you doing anything.</p>
+      <div class="note">
+        <p><b>Take ours.</b> The style in these pictures is called Ridgeline: red dashed trails, slate water, italic serif place names. On a device with the app, <a href="https://www.offlinemapspro.com/?mapstyle=XVDNjsIgEH6VDXtVo9ZG21u7tkcPu08wlqlLQpkGRjfG9N13IDGxcgHm-4WHOkNAVSq6sibyQS1UT34AltkAYxg9LWVfBr5bFNDCHYVVPlRHjun6PFvyovisin2RtcILHQi_3Ky2-ZQsMfCcWhdfdbVTU_R0ega1WXNs1hEaLXR4ggGTtpeL4IbBmi41dbHniZg-ftCb_jV4I_LAHvEtt00rmrMHY99K5bts28R3GhejNIRf1K-2exH-AaOf6fL60FYHNQnopK2Mvo2-YHJZqJt8mSEn8ukf">open this link</a>, or <a href="/styles/ridgeline.mapspro" download>download the file</a>.</p>
+      </div>
+    </div>
+    <div class="pair__shots--one">
+      <span class="phone"><img src="/img/screens/qr-420.webp" srcset="/img/screens/qr-420.webp 420w, /img/screens/qr-720.webp 720w" sizes="(min-width: 56em) 300px, 64vw" width="420" height="913" loading="lazy" alt="The QR code of a map style named Ridgeline, with a note to scan it with the camera of another iPhone or iPad"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--wood">
+  <div class="wrap pair pair--top">
+    <div>
+      <h2>A legend, because it's a map</h2>
+      <p class="measure">Every style has a legend that shows what its lines, colors and symbols mean, drawn with the style's own colors. If you have changed the trails to purple dots, the legend shows purple dots.</p>
+      <p class="measure" id="buildings" style="margin-top:2.2rem"><strong style="font-family:var(--sans);font-size:1.3rem;font-weight:800;display:block;margin-bottom:.4rem">Buildings in 3D</strong>Tilt the map with two fingers and buildings rise to their real heights, where OpenStreetMap knows them. It is good for getting your bearings in a town you just walked into. The compass button sets the map flat and north-up again, and a switch in Settings keeps buildings flat for good if you prefer.</p>
+    </div>
+    <div class="pair__shots">
+      <span class="phone phone--small"><img src="/img/screens/legend-420.webp" srcset="/img/screens/legend-420.webp 420w, /img/screens/legend-720.webp 720w" sizes="(min-width: 56em) 300px, 64vw" width="420" height="913" loading="lazy" alt="The map legend for the Topo style listing highways, trunk roads, primary roads and streets with a sample of each line"></span>
+      <span class="phone phone--small"><img src="/img/screens/buildings-420.webp" srcset="/img/screens/buildings-420.webp 420w, /img/screens/buildings-720.webp 720w" sizes="(min-width: 56em) 300px, 64vw" width="420" height="913" loading="lazy" alt="A town center tilted to show buildings in 3D along a river"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--wood closing">
+  <div class="wrap">
+    <h2>Download the map while you still have Wi-Fi.</h2>
+    <div class="hero__buy">
+      <span class="store store--soon"><small>Coming soon to the</small> App Store</span>
+      <p>For iPhone and iPad with iOS 26 or later. Free to start.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img class="foot__contours" src="/img/contours-foot.svg" alt="" width="1800" height="420" loading="lazy">
+  <div class="wrap foot__in">
+    <div class="foot__about">
+      <p class="foot__name">Offline Mapper <b>Pro</b></p>
+      <p>Offline maps for iPhone and iPad. Made by Zed Said Studio, the people who make Cachly.</p>
+    </div>
+    <ul class="foot__links">
+      <li><a href="/maps/">Offline maps</a></li>
+      <li><a href="/maps/#list">List of maps</a></li>
+      <li><a href="/styles/">Map styles</a></li>
+      <li><a href="/tracks/">Tracks &amp; places</a></li>
+    </ul>
+    <ul class="foot__links">
+      <li><a href="/pricing/">Pricing</a></li>
+      <li><a href="/support/">Support</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms of use</a></li>
+    </ul>
+  </div>
+  <div class="wrap"><div class="collar">
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Map schema © <a href="https://openmaptiles.org">OpenMapTiles</a>.</p>
+    <p>The contour lines on these pages are real: the valley around Soldeu, Andorra, every 100&nbsp;m. This site sets no cookies and loads nothing from anyone else.</p>
+    <p>© 2026 Zed Said Studio. iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+  </div></div>
+</footer>
+</body>
+</html>

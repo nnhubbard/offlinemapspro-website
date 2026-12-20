@@ -1,0 +1,13 @@
+# Netlify and Cloudflare Pages read this file. Apache reads .htaccess instead.
+
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+
+/apple-app-site-association
+  Content-Type: application/json
+
+/styles/*.mapspro
+  Content-Type: application/vnd.offlinemapspro.mapstyle+json
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

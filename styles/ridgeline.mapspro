@@ -1,0 +1,4 @@
+{ "format": "mapspro-map-style", "version": 1, "name": "Ridgeline", "base": "outdoors",
+  "layers": { "land": { "color": "#F3EDE0" }, "water": { "color": "#5B8FA8" }, "forests": { "color": "#B9CBA4" },
+              "trails": { "line": "dashed", "color": "#B5432E", "scale": 1.7 }, "contours": { "color": "#A9793F", "scale": 1.25 },
+              "placeNames": { "font": "Noto Serif", "face": "italic", "scale": 1.1 }, "streets": { "color": "#FFFFFF" } } }
