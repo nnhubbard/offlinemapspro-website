@@ -1,6 +1,6 @@
-# Offline Mapper Pro website
+# Offline Mapping Pro website
 
-The website for Offline Mapper Pro, offline maps for iPhone and iPad.
+The website for Offline Mapping Pro, offline maps for iPhone and iPad.
 
 **https://www.offlinemapspro.com**
 
@@ -57,17 +57,20 @@ The `.html` files in `public/` are written by `build.py`. Don't edit them; they 
 **The words on a page.** Edit the file in `pages/`. Each one starts with a comment giving its title, description and address:
 
     <!--
-    title: Offline maps for 400+ countries and regions | Offline Mapper Pro
+    title: Offline maps for 400+ countries and regions | Offline Mapping Pro
     description: One sentence for search results and link previews.
     path: /maps/
     nav: maps
+    updated: 2026-12-20
     -->
+
+`updated` is the date in the sitemap, which tells search engines when the page last changed. Change it when you change the words on a page. It is written by hand, not taken from the clock, so that building twice gives the same files.
 
 **The header, footer or anything in `<head>`.** Edit `partials/layout.html`.
 
 **The look.** Edit `public/css/site.css`. The colors and typefaces are variables at the top.
 
-**The App Store link, support address or company name.** Edit `site.json`.
+**The app's name, App Store link, support address or company name.** Edit `site.json`. The name there goes into the structured data search engines read; the name in the pages' words is written out in each page.
 
 **A new page.** Add a file to `pages/` with the comment at the top. Add it to the navigation in `partials/layout.html` if it should be there.
 
@@ -80,6 +83,7 @@ A few things in a page are filled in when it is built:
 | `{{regions}}` | The list of maps, from `data/regions.json`. |
 | `{{region_count}}` | How many maps there are. |
 | `{{style_link}}` | The share link for `public/styles/ridgeline.mapspro`. |
+| `{{app_schema}}` | Structured data for search engines: the site, the company, and the app with its free price and, once it is in `site.json`, its App Store link. Used on the home page. |
 | `{{email}}` `{{company}}` `{{year}}` | From `site.json`, and this year. |
 
 Then build:

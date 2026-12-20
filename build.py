@@ -19,7 +19,12 @@ The rest of the file is the inside of <main>. A few things are filled in:
     {{phone: name | alt text}}      a screenshot from public/img/screens in a phone frame
     {{regions}}                     the list of maps, from data/regions.json
     {{style_link}}                  the link that carries public/styles/ridgeline.mapspro
+    {{app_schema}}                  structured data about the app and the site, for search engines
     {{email}} {{company}} {{year}}  from site.json
+
+A page can also say when it last changed, for the sitemap:
+
+    updated: 2026-12-20
 
 Everything else in public/ (css, js, img, fonts, .well-known) is kept as it is.
 No packages needed, only Python 3.
@@ -115,6 +120,37 @@ def style_link():
     return SITE["baseURL"] + "/?mapstyle=" + base64.urlsafe_b64encode(packed).decode().rstrip("=")
 
 
+def app_schema():
+    """Structured data for search engines: the site, the company, and the app with its free price."""
+    base = SITE["baseURL"]
+    app = {
+        "@type": "MobileApplication",
+        "@id": base + "/#app",
+        "name": SITE["appName"],
+        "operatingSystem": "iOS 26 or later",
+        "applicationCategory": "TravelApplication",
+        "description": "Offline maps for iPhone and iPad: whole countries with trails, topo contour lines, "
+                       "GPS track recording, GPX import and export, and offline search.",
+        "url": base + "/",
+        "image": base + "/img/icon-192.png",
+        "screenshot": base + "/img/screens/hero-720.webp",
+        "publisher": {"@id": base + "/#company"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    if SITE.get("appStoreURL"):
+        app["installUrl"] = SITE["appStoreURL"]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": base + "/#site", "name": SITE["appName"], "url": base + "/",
+             "publisher": {"@id": base + "/#company"}},
+            {"@type": "Organization", "@id": base + "/#company", "name": SITE["company"], "url": base + "/"},
+            app,
+        ],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(graph, indent=1) + "\n</script>"
+
+
 def build():
     layout = (ROOT / "partials" / "layout.html").read_text()
     regions, region_count = regions_list()
@@ -127,6 +163,7 @@ def build():
         "company": SITE["company"],
         "year": str(datetime.date.today().year),
         "base": SITE["baseURL"],
+        "app_schema": app_schema(),
     }
     app_id = SITE.get("appStoreID", "")
     values["smart_banner"] = f'<meta name="apple-itunes-app" content="app-id={app_id}">' if app_id else ""
@@ -158,13 +195,16 @@ def build():
             target = PUBLIC / meta["path"].lstrip("/")
         else:
             target = PUBLIC / meta["path"].strip("/") / "index.html"
-            paths.append(meta["path"])
+            paths.append((meta["path"], meta.get("updated", "")))
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page)
         print("wrote", target.relative_to(ROOT))
 
-    # No dates in here, so that building twice gives the same files
-    urls = "\n".join(f"  <url><loc>{SITE['baseURL']}{path}</loc></url>" for path in sorted(paths))
+    # The dates come from the pages' "updated:" lines, not the clock, so that building twice gives the same files
+    def url(path, updated):
+        lastmod = f"<lastmod>{updated}</lastmod>" if updated else ""
+        return f"  <url><loc>{SITE['baseURL']}{path}</loc>{lastmod}</url>"
+    urls = "\n".join(url(path, updated) for path, updated in sorted(paths))
     (PUBLIC / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     print("wrote public/sitemap.xml")
