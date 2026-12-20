@@ -1,0 +1,11 @@
+The fonts in this folder are served under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org).
+
+Overpass and Overpass Mono
+  Copyright 2016 Red Hat, Inc. https://overpassfont.org
+
+Source Serif 4
+  Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+  https://github.com/adobe-fonts/source-serif
+
+The files are the Latin subsets as packaged by Fontsource (https://fontsource.org).

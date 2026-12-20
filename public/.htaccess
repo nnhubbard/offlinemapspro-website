@@ -1,0 +1,25 @@
+# Apache. On other servers see the README for the same three things.
+
+# 1. The file iOS reads to open map style links in the app. It has no extension,
+#    and it must come back as JSON, over HTTPS, without a redirect.
+<FilesMatch "^apple-app-site-association$">
+  ForceType application/json
+  Header set Cache-Control "max-age=3600"
+</FilesMatch>
+
+# 2. Map style files
+AddType application/vnd.offlinemapspro.mapstyle+json .mapspro
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+# 3. The not-found page
+ErrorDocument 404 /404.html
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["W5MUA6S7P7.com.zedsaid.offlinemapper"],
+        "components": [
+          {
+            "/": "/",
+            "?": { "mapstyle": "?*" },
+            "comment": "A shared custom map style: https://www.offlinemapspro.com/?mapstyle=..."
+          }
+        ]
+      }
+    ]
+  }
+}
