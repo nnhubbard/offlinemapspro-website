@@ -20,6 +20,10 @@ After changing a page, the layout, `site.json` or the list of maps, run `python3
 
 ## Putting it online
 
+    ./deploy.sh
+
+publishes the site: it builds, then puts the contents of `public/`, as committed on `main`, onto the `master` branch, which is the branch GitHub Pages serves at www.offlinemapspro.com. Commit and push your changes to `main` first. The site is live a minute or so later.
+
 The domain is on GitHub Pages (repository `nnhubbard/offlinemapspro-website`). `public/CNAME` keeps the domain attached and `public/.nojekyll` tells Pages to serve the files as they are; without it Pages skips the `.well-known` folder. Pages has to publish the contents of `public/`, not the repository root. The notes below are for any other host.
 
 Upload the contents of `public/` to the root of `www.offlinemapspro.com`. The bare domain `offlinemapspro.com` should serve the same files or redirect to `www`, except for the association file (see below), which must not redirect.

@@ -126,7 +126,6 @@ def build():
         "email": SITE["supportEmail"],
         "company": SITE["company"],
         "year": str(datetime.date.today().year),
-        "updated": datetime.date.today().strftime("%B %-d, %Y"),
         "base": SITE["baseURL"],
     }
     app_id = SITE.get("appStoreID", "")
@@ -164,8 +163,8 @@ def build():
         target.write_text(page)
         print("wrote", target.relative_to(ROOT))
 
-    today = datetime.date.today().isoformat()
-    urls = "\n".join(f"  <url><loc>{SITE['baseURL']}{path}</loc><lastmod>{today}</lastmod></url>" for path in sorted(paths))
+    # No dates in here, so that building twice gives the same files
+    urls = "\n".join(f"  <url><loc>{SITE['baseURL']}{path}</loc></url>" for path in sorted(paths))
     (PUBLIC / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
     print("wrote public/sitemap.xml")
